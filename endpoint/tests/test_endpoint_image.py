@@ -38,9 +38,13 @@ class EndpointImageTests(unittest.TestCase):
         raise RuntimeError('Endpoint did not become healthy: ' + cls.docker('logs', cls.container)[-12000:])
 
     def query(self, sparql):
-        url = 'http://localhost:8080/sparql?' + urlencode({'query': sparql})
+        # POST, not GET: GNU wget percent-normalizes GET request URLs, so a query embedding an
+        # IRI that literally contains '%' (e.g. tiva OECD dimension IDs escaped by the URI
+        # template) arrives double-decoded and matches nothing. Form bodies pass through verbatim.
+        form = urlencode({'query': sparql})
         response = self.docker('exec', self.container, 'wget', '-qO-',
-                               '--header=Accept: application/sparql-results+json', url)
+                               '--header=Content-Type: application/x-www-form-urlencoded',
+                               '--post-data=' + form, 'http://localhost:8080/sparql')
         return json.loads(response)['results']['bindings']
 
     def test_runtime_property_overrides_preserve_bundled_settings(self):

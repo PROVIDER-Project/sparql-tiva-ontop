@@ -47,11 +47,11 @@ immutable data release, then publish with Maven credentials from `settings.xml`:
 mvn -f database/pom.xml deploy \
   -DaltDeploymentRepository=aksw-data-releases::https://maven.inf-ai.duckdns.org/releases
 make -C endpoint login GHCR_USER=YOUR_GITHUB_USERNAME
-make -C endpoint publish VERSION=0.0.2 DATABASE_VERSION=0.0.1
+make -C endpoint publish VERSION=0.0.5 DATABASE_VERSION=0.0.2
 ```
 
 Current database coordinates:
-`org.aksw.data.tiva:tiva-fdva-2022-duckdb:duckdb.zst:0.0.1`.
+`org.aksw.data.tiva:tiva-fdva-2022-duckdb:duckdb.zst:0.0.2`.
 Building an endpoint locally does not publish it.
 
 ## Design and scope
